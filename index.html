@@ -429,7 +429,9 @@ window.PAGE_CONFIG = {
   /* tracking: GA4 + Meta custom event */
   function track(name,params){
     try{ if(typeof window.gtag==='function') window.gtag('event',name,params); }catch(e){}
-    try{ if(typeof window.fbq==='function') window.fbq('trackCustom',name,params); }catch(e){}
+    var eid=name+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+    try{ if(typeof window.fbq==='function') window.fbq('trackCustom',name,params,{eventID:eid}); }catch(e){}
+    try{ if(window.sendCapi) window.sendCapi(name,eid,params); }catch(e){}
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest?e.target.closest('[data-proof]'):null;
